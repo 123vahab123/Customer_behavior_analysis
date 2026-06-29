@@ -17,8 +17,7 @@ Steps1. **Data Processing & EDA*
 4. **Reporting**
 (Gamma)Synthesized findings into a professional report.Utilized Gamma AI to generate a high-impact PPT for stakeholder presentation.
 
-<br>
-📈 Dashboard Preview[Insert Screenshot of your Power BI Dashboard here]
+
 <br>
 🎯 Results & InsightsInsight 
 1: Found a 15% increase in [Metric] during Q3.Insight 
