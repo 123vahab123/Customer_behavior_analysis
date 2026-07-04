@@ -14,7 +14,7 @@ from customer
 where discount_applied='Yes' and purchase_amount>=(select AVG(purchase_amount) from customer)
 
 -- Q3. which are the top 5 products with the highest average review rating
-select item_purchased,ROUND(SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0)/COUNT(*) * 100,2) as discount_rate
+select item_purchased,ROUND(SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END)/COUNT(*) * 100,2) as discount_rate
 FROM customer
 group by item_purchased
 order by discount_rate desc
