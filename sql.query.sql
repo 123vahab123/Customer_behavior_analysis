@@ -24,38 +24,31 @@ limit 5;
 
 
 --Q4. Compare the average Purchase Amounts between Standard and Express Shipping.
-select item_purchased,ROUND(SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END)/COUNT(*) * 100,2) as discount_rate
+SELECT shipping_type,
+ROUND(AVG(purchase_amount),2)
 FROM customer
-group by item_purchased
-order by discount_rate desc
-limit 5;
+WHERE shipping_type IN ('Standard','Express')
+GROUP BY shipping_type
 
 
 --Q5.  Do subscribed customers spend more? Compare average spend and total revenue between subscribers and non-subscribers
 
-select item_purchased,ROUND(100 * SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END)/COUNT(*),2) as discount_rate
-FROM customer
-group by item_purchased
-order by discount_rate desc
-limit 5;
-
+select subscription_status,
+COUNT(customer_id) as total_customers,
+ROUND(AVG(purchase_amount),2) as avg_spend,
+ROUND(SUM(purchase_amount),2) as total_revenue
+from customer
+group by subscription_status
+order by total_revenue, avg_spend desc;
 
 --Q6. Which 5 products have the highest percentage of purchases with discounts applied?
 
-with customer_type as(
-select customer_id,previous_purchases,
-CASE
-WHEN previous_purchases=1 THEN 'New'
-WHEN previous_purchases BETWEEN 2 AND 10 THEN 'Returnig'
-ELSE 'Loyal'
-END AS customer_segment
+select item_purchased,
+ROUND(SUM(CASE WHEN discount_applied = 'Yes' THEN 1 ELSE 0 END)/COUNT(*) * 100,2) as discount_rate
 from customer
-)
-
-select customer_segment, count(*) as "Number of customers"
-from customer_type
-group by customer_segment
-
+group by item_purchased
+order by discount_rate desc
+limit 5;
 --Q7. Segment customers into New, Returning, and Loyal based on their total number of previous purchases
 
 
